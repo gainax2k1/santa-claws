@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ds2q26pac5vlw"]
+
+[ext_resource type="Script" uid="uid://ilpwmlllsi2n" path="res://Scripts/GameManager.gd" id="1_e5fcp"]
+[ext_resource type="PackedScene" uid="uid://bhc8u1h3mjvjm" path="res://Scenes/scene_transition.tscn" id="2_e5fcp"]
+[ext_resource type="AudioStream" uid="uid://buqaovopy8tu6" path="res://Audio/jingle_bells_beat.ogg" id="2_sq00h"]
+
+[node name="GameManager" type="Node2D" unique_id=223303544]
+script = ExtResource("1_e5fcp")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=392040954]
+stream = ExtResource("2_sq00h")
+autoplay = true
+playback_type = 1
+parameters/looping = true
+
+[node name="SceneTransitionRect" parent="." unique_id=215802461 instance=ExtResource("2_e5fcp")]
+unique_name_in_owner = true

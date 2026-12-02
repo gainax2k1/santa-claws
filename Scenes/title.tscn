@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cjuyv3mbkqb75"]
+
+[ext_resource type="Texture2D" uid="uid://cqw5sb1es1xpd" path="res://Graphics/santa-claws-title-text.png" id="1_w31pl"]
+
+[node name="Title" type="Node2D" unique_id=1072919243]
+
+[node name="SantaClawsTitleText" type="Sprite2D" parent="." unique_id=649889044]
+position = Vector2(636.00006, 365)
+scale = Vector2(0.70185184, 0.70185184)
+texture = ExtResource("1_w31pl")
