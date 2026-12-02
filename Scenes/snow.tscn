@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://k7gcv7rjlii0"]
 
-[ext_resource type="Texture2D" uid="uid://dq6x2wxdft0c3" path="res://Graphics/snow.png" id="1_rl54q"]
+[ext_resource type="Texture2D" uid="uid://cerrgtql71wmh" path="res://Graphics/snow.png" id="1_rl54q"]
 
 [node name="Snow" type="Node2D" unique_id=2066052173]
 
@@ -13,10 +13,12 @@ follow_viewport = false
 
 [node name="Snow" type="Sprite2D" parent="ParallaxBackground" unique_id=1342253982]
 position = Vector2(102, 116)
+scale = Vector2(1.1, 1.1)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow2" type="Sprite2D" parent="ParallaxBackground" unique_id=342302106]
 position = Vector2(358, 117)
+scale = Vector2(0.9, 0.9)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow3" type="Sprite2D" parent="ParallaxBackground" unique_id=436800759]
@@ -33,6 +35,7 @@ texture = ExtResource("1_rl54q")
 
 [node name="Snow6" type="Sprite2D" parent="ParallaxBackground" unique_id=1238825248]
 position = Vector2(90, 654)
+scale = Vector2(1.1, 1.1)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow7" type="Sprite2D" parent="ParallaxBackground" unique_id=1285024316]
@@ -41,6 +44,7 @@ texture = ExtResource("1_rl54q")
 
 [node name="Snow8" type="Sprite2D" parent="ParallaxBackground" unique_id=296215240]
 position = Vector2(622, 375)
+scale = Vector2(0.9, 0.9)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow9" type="Sprite2D" parent="ParallaxBackground" unique_id=710738400]
@@ -57,6 +61,7 @@ texture = ExtResource("1_rl54q")
 
 [node name="Snow15" type="Sprite2D" parent="ParallaxBackground" unique_id=1201413841]
 position = Vector2(1151, 117)
+scale = Vector2(1.1, 1.1)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow16" type="Sprite2D" parent="ParallaxBackground" unique_id=344923416]
@@ -84,6 +89,7 @@ texture = ExtResource("1_rl54q")
 
 [node name="Snow2" type="Sprite2D" parent="ParallaxBackground2" unique_id=1807979022]
 position = Vector2(358, 117)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow3" type="Sprite2D" parent="ParallaxBackground2" unique_id=2036027331]
@@ -96,6 +102,7 @@ texture = ExtResource("1_rl54q")
 
 [node name="Snow5" type="Sprite2D" parent="ParallaxBackground2" unique_id=1960595602]
 position = Vector2(356, 631)
+scale = Vector2(1.3, 1.3)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow6" type="Sprite2D" parent="ParallaxBackground2" unique_id=1624911083]
@@ -116,6 +123,7 @@ texture = ExtResource("1_rl54q")
 
 [node name="Snow12" type="Sprite2D" parent="ParallaxBackground2" unique_id=438315897]
 position = Vector2(892, 119)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow14" type="Sprite2D" parent="ParallaxBackground2" unique_id=497080011]
@@ -124,6 +132,7 @@ texture = ExtResource("1_rl54q")
 
 [node name="Snow15" type="Sprite2D" parent="ParallaxBackground2" unique_id=2111910156]
 position = Vector2(1151, 117)
+scale = Vector2(1.3, 1.3)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow16" type="Sprite2D" parent="ParallaxBackground2" unique_id=1396917591]
@@ -136,4 +145,5 @@ texture = ExtResource("1_rl54q")
 
 [node name="Snow18" type="Sprite2D" parent="ParallaxBackground2" unique_id=25258375]
 position = Vector2(892, 634)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("1_rl54q")

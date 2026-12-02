@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cjuyv3mbkqb75"]
 
 [ext_resource type="Texture2D" uid="uid://cqw5sb1es1xpd" path="res://Graphics/santa-claws-title-text.png" id="1_w31pl"]
+[ext_resource type="PackedScene" uid="uid://k7gcv7rjlii0" path="res://Scenes/snow.tscn" id="2_ekrfg"]
 
 [node name="Title" type="Node2D" unique_id=1072919243]
 
@@ -8,3 +9,20 @@
 position = Vector2(636.00006, 365)
 scale = Vector2(0.70185184, 0.70185184)
 texture = ExtResource("1_w31pl")
+
+[node name="Snow" parent="." unique_id=2066052173 instance=ExtResource("2_ekrfg")]
+
+[node name="Label" type="Label" parent="." unique_id=773123263]
+offset_left = 539.0
+offset_top = 605.0
+offset_right = 632.0
+offset_bottom = 628.0
+text = "@gainax2k1"
+
+[node name="Button" type="Button" parent="." unique_id=166037311]
+offset_left = 514.3871
+offset_top = 529.0
+offset_right = 667.0
+offset_bottom = 595.0
+theme_override_font_sizes/font_size = 36
+text = "Start"
