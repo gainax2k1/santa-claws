@@ -66,6 +66,7 @@ texture = ExtResource("1_rl54q")
 
 [node name="Snow16" type="Sprite2D" parent="ParallaxBackground" unique_id=344923416]
 position = Vector2(1149, 373)
+scale = Vector2(3, 3)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow17" type="Sprite2D" parent="ParallaxBackground" unique_id=2037575299]
@@ -119,6 +120,7 @@ texture = ExtResource("1_rl54q")
 
 [node name="Snow9" type="Sprite2D" parent="ParallaxBackground2" unique_id=1339027350]
 position = Vector2(620, 636)
+scale = Vector2(2, 2)
 texture = ExtResource("1_rl54q")
 
 [node name="Snow12" type="Sprite2D" parent="ParallaxBackground2" unique_id=438315897]
