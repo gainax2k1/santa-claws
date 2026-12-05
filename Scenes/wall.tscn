@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://g2ilp76rwwme"]
+
+[ext_resource type="Texture2D" uid="uid://dkpst1sjdif1p" path="res://Graphics/wall-floorboard2.png" id="1_m8ojb"]
+[ext_resource type="Texture2D" uid="uid://cnksei4n5k2kh" path="res://Graphics/window.png" id="2_0dv0i"]
+[ext_resource type="Texture2D" uid="uid://onsqhkr85its" path="res://Graphics/wall2.png" id="2_0xsiy"]
+[ext_resource type="Texture2D" uid="uid://dauia1mno74yy" path="res://Graphics/fireplace-ani-Sheet.png" id="3_0xsiy"]
+[ext_resource type="Texture2D" uid="uid://cjt7op1drvf07" path="res://Graphics/Door-inside.png" id="4_0xsiy"]
+[ext_resource type="Texture2D" uid="uid://cbc0qpxonu0nj" path="res://Graphics/sidewalk.png" id="6_g4b4r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4b4r"]
+atlas = ExtResource("3_0xsiy")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jp0x0"]
+atlas = ExtResource("3_0xsiy")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18a63"]
+atlas = ExtResource("3_0xsiy")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afdol"]
+atlas = ExtResource("3_0xsiy")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ga5kc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4b4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jp0x0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18a63")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afdol")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="wall" type="Node2D" unique_id=990517285]
+
+[node name="WallFloorboard2" type="Sprite2D" parent="." unique_id=2063567592]
+position = Vector2(3055, 551.49994)
+scale = Vector2(190.8125, 3.9062498)
+texture = ExtResource("1_m8ojb")
+
+[node name="Wall2" type="Sprite2D" parent="WallFloorboard2" unique_id=1198986308]
+position = Vector2(-14.935095, -71.55201)
+scale = Vector2(0.06655661, 4.848001)
+texture = ExtResource("2_0xsiy")
+
+[node name="Wall4" type="Sprite2D" parent="WallFloorboard2" unique_id=2012936868]
+position = Vector2(1.0503925, -33.216003)
+scale = Vector2(0.93402284, 1.2840002)
+texture = ExtResource("2_0xsiy")
+
+[node name="Wall5" type="Sprite2D" parent="WallFloorboard2" unique_id=973087876]
+position = Vector2(-10.436947, -88.32001)
+scale = Vector2(0.14264658, 2.232)
+texture = ExtResource("2_0xsiy")
+
+[node name="Wall6" type="Sprite2D" parent="WallFloorboard2" unique_id=1866808371]
+position = Vector2(-4.522764, -83.96801)
+scale = Vector2(0.15558466, 2.4080002)
+texture = ExtResource("2_0xsiy")
+
+[node name="Wall7" type="Sprite2D" parent="WallFloorboard2" unique_id=376898807]
+position = Vector2(1.5827065, -81.02401)
+scale = Vector2(0.15001635, 2.1920002)
+texture = ExtResource("2_0xsiy")
+
+[node name="Wall8" type="Sprite2D" parent="WallFloorboard2" unique_id=1483200845]
+position = Vector2(8.524075, -79.48801)
+scale = Vector2(0.20815589, 2.3840003)
+texture = ExtResource("2_0xsiy")
+
+[node name="Wall9" type="Sprite2D" parent="WallFloorboard2" unique_id=50952240]
+position = Vector2(14.58762, -84.73601)
+scale = Vector2(0.08827384, 2.7280002)
+texture = ExtResource("2_0xsiy")
+
+[node name="WallFloorboard3" type="Sprite2D" parent="WallFloorboard2" unique_id=310009562]
+position = Vector2(0.00043296814, -137.34407)
+rotation = -3.1415884
+scale = Vector2(0.9994815, 1.7120001)
+texture = ExtResource("1_m8ojb")
+
+[node name="Window" type="Sprite2D" parent="WallFloorboard2" unique_id=1111710057]
+position = Vector2(-13.294464, -82.880005)
+scale = Vector2(0.019120531, 0.9379999)
+texture = ExtResource("2_0dv0i")
+
+[node name="Window2" type="Sprite2D" parent="WallFloorboard2" unique_id=1077402425]
+position = Vector2(-7.5899105, -82.752)
+scale = Vector2(0.018711088, 0.934)
+texture = ExtResource("2_0dv0i")
+
+[node name="Window3" type="Sprite2D" parent="WallFloorboard2" unique_id=502123033]
+position = Vector2(-1.4281034, -83.07201)
+scale = Vector2(0.019734664, 0.95199996)
+texture = ExtResource("2_0dv0i")
+
+[node name="Window4" type="Sprite2D" parent="WallFloorboard2" unique_id=87808387]
+position = Vector2(4.5908947, -82.30401)
+scale = Vector2(0.019980347, 0.96000004)
+texture = ExtResource("2_0dv0i")
+
+[node name="Window5" type="Sprite2D" parent="WallFloorboard2" unique_id=571389716]
+position = Vector2(12.525385, -83.07201)
+scale = Vector2(0.0221094, 1)
+texture = ExtResource("2_0dv0i")
+
+[node name="DoorInside" type="Sprite2D" parent="WallFloorboard2" unique_id=1054703345]
+position = Vector2(1.367836, -49.024002)
+scale = Vector2(0.053280946, 2.7264)
+texture = ExtResource("4_0xsiy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1743104957]
+position = Vector2(2213.5, 420.50003)
+scale = Vector2(2.9140625, 2.9140625)
+sprite_frames = SubResource("SpriteFrames_ga5kc")
+autoplay = "default"
+frame_progress = 0.9995634
+
+[node name="Sidewalk" type="Sprite2D" parent="." unique_id=1919960111]
+position = Vector2(3054.9998, 641.5)
+scale = Vector2(23.85156, 1.96875)
+texture = ExtResource("6_g4b4r")

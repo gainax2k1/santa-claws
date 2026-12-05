@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cjuyv3mbkqb75"]
 
+[ext_resource type="Script" uid="uid://cekjtxpydvyj6" path="res://Scripts/title.gd" id="1_fp2oq"]
 [ext_resource type="Texture2D" uid="uid://cqw5sb1es1xpd" path="res://Graphics/santa-claws-title-text.png" id="1_w31pl"]
 [ext_resource type="PackedScene" uid="uid://k7gcv7rjlii0" path="res://Scenes/snow.tscn" id="2_ekrfg"]
 
 [node name="Title" type="Node2D" unique_id=1072919243]
+script = ExtResource("1_fp2oq")
 
 [node name="SantaClawsTitleText" type="Sprite2D" parent="." unique_id=649889044]
 position = Vector2(636.00006, 365)
@@ -26,3 +28,5 @@ offset_right = 667.0
 offset_bottom = 595.0
 theme_override_font_sizes/font_size = 36
 text = "Start"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

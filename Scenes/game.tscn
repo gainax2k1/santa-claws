@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://css7o3hq86n7e"]
+
+[ext_resource type="PackedScene" uid="uid://k7gcv7rjlii0" path="res://Scenes/snow.tscn" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://g2ilp76rwwme" path="res://Scenes/wall.tscn" id="2_qxrlw"]
+[ext_resource type="Texture2D" uid="uid://cvcnm4xyuuken" path="res://Graphics/stocking-blue.png" id="3_3dryh"]
+[ext_resource type="Texture2D" uid="uid://dvgmpxp68lrkc" path="res://Graphics/stocking-red.png" id="4_wowpa"]
+[ext_resource type="PackedScene" uid="uid://dmm1ehpmcliiy" path="res://Scenes/HeroCat.tscn" id="5_wowpa"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1mtmd"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ga5kc"]
+
+[node name="Game" type="Node2D" unique_id=873780077]
+
+[node name="Snow" parent="." unique_id=2066052173 instance=ExtResource("1_ebmjs")]
+position = Vector2(0, -2)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1181707442]
+
+[node name="wall" parent="." unique_id=990517285 instance=ExtResource("2_qxrlw")]
+position = Vector2(-4, -1)
+
+[node name="StockingBlue" type="Sprite2D" parent="." unique_id=247937622]
+position = Vector2(2071.0002, 411.00003)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("3_3dryh")
+
+[node name="StockingRed" type="Sprite2D" parent="." unique_id=195484491]
+position = Vector2(2169, 403.99997)
+scale = Vector2(1.9375, 1.9375)
+texture = ExtResource("4_wowpa")
+
+[node name="StockingRed2" type="Sprite2D" parent="." unique_id=71117115]
+position = Vector2(2348.0002, 416.00003)
+scale = Vector2(2.0625, 2.0625)
+texture = ExtResource("4_wowpa")
+
+[node name="StockingRed3" type="Sprite2D" parent="." unique_id=1655706585]
+position = Vector2(2265, 415.00003)
+scale = Vector2(1.96875, 1.96875)
+texture = ExtResource("4_wowpa")
+
+[node name="HeroCat" parent="." unique_id=1710785071 instance=ExtResource("5_wowpa")]
+position = Vector2(146, 506)
+scale = Vector2(2, 2)
+
+[node name="Camera2D" type="Camera2D" parent="HeroCat" unique_id=1124762160]
+position = Vector2(3.5, -105)
+scale = Vector2(0.5, 0.5)
+zoom = Vector2(0.9, 0.9)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2026651748]
+disable_mode = 1
+collision_layer = 15
+collision_mask = 15
+physics_material_override = SubResource("PhysicsMaterial_1mtmd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1160258807]
+position = Vector2(0, 640)
+shape = SubResource("WorldBoundaryShape2D_ga5kc")
