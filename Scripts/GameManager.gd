@@ -12,6 +12,10 @@ var bg_music_track : String = "res://Audio/jingle_bells_beat.ogg" ## string "res
 var scene_current: String = "res://Scenes/game.tscn" ## string "res://Scenes/...tcsn"
 var scene_previous : String = "res://Scenes/game.tscn" ## string "res://Scenes/...tcsn"
 
+# Player info
+@export var swiping : bool = false ## true when player is using action button
+
+## below is likely unneeded
 #player info
 @export var pay_rate = 20 ## money per block cleared
 @export var playerLvl = 1 ## adjusts timer

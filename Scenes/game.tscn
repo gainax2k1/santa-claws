@@ -6,9 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://dvgmpxp68lrkc" path="res://Graphics/stocking-red.png" id="4_wowpa"]
 [ext_resource type="PackedScene" uid="uid://dmm1ehpmcliiy" path="res://Scenes/HeroCat.tscn" id="5_wowpa"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1mtmd"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ga5kc"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1mtmd"]
+size = Vector2(6110, 20)
 
 [node name="Game" type="Node2D" unique_id=873780077]
 
@@ -43,18 +42,20 @@ texture = ExtResource("4_wowpa")
 [node name="HeroCat" parent="." unique_id=1710785071 instance=ExtResource("5_wowpa")]
 position = Vector2(146, 506)
 scale = Vector2(2, 2)
+collision_layer = 255
+collision_mask = 255
+platform_wall_layers = 255
 
 [node name="Camera2D" type="Camera2D" parent="HeroCat" unique_id=1124762160]
 position = Vector2(3.5, -105)
 scale = Vector2(0.5, 0.5)
 zoom = Vector2(0.9, 0.9)
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2026651748]
+[node name="RigidBody2D" type="StaticBody2D" parent="." unique_id=623475669]
 disable_mode = 1
 collision_layer = 15
 collision_mask = 15
-physics_material_override = SubResource("PhysicsMaterial_1mtmd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1160258807]
-position = Vector2(0, 640)
-shape = SubResource("WorldBoundaryShape2D_ga5kc")
+position = Vector2(3045, 641)
+shape = SubResource("RectangleShape2D_1mtmd")

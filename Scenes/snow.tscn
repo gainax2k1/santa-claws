@@ -10,6 +10,7 @@ scroll_offset = Vector2(27, 11)
 repeat_size = Vector2(1300, 780)
 autoscroll = Vector2(-10, 20)
 follow_viewport = false
+ignore_camera_scroll = true
 
 [node name="Snow" type="Sprite2D" parent="ParallaxBackground" unique_id=1342253982]
 position = Vector2(102, 116)
@@ -83,6 +84,7 @@ scroll_offset = Vector2(0, 39)
 repeat_size = Vector2(1300, 780)
 autoscroll = Vector2(-9, 30)
 follow_viewport = false
+ignore_camera_scroll = true
 
 [node name="Snow" type="Sprite2D" parent="ParallaxBackground2" unique_id=205141277]
 position = Vector2(102, 116)

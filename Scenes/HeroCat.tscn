@@ -1,7 +1,37 @@
 [gd_scene format=3 uid="uid://dmm1ehpmcliiy"]
 
 [ext_resource type="Script" uid="uid://xepli2nyxxq1" path="res://Scripts/HeroCat.gd" id="1_pyhi2"]
+[ext_resource type="Texture2D" uid="uid://bt7u7x0rs7xy4" path="res://Graphics/claw-swipe-Sheet.png" id="2_0wtkl"]
 [ext_resource type="Texture2D" uid="uid://n1nqo70k73o5" path="res://Graphics/santa-cat-Sheet.png" id="2_1mtmd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkrfj"]
+atlas = ExtResource("2_0wtkl")
+region = Rect2(0, 0, 27, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtjmg"]
+atlas = ExtResource("2_0wtkl")
+region = Rect2(27, 0, 27, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjaag"]
+atlas = ExtResource("2_0wtkl")
+region = Rect2(54, 0, 27, 39)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ga5kc"]
+animations = [{
+"frames": [{
+"duration": 1.4,
+"texture": SubResource("AtlasTexture_hkrfj")
+}, {
+"duration": 1.4,
+"texture": SubResource("AtlasTexture_jtjmg")
+}, {
+"duration": 1.4,
+"texture": SubResource("AtlasTexture_sjaag")
+}],
+"loop": 1,
+"name": &"swipe",
+"speed": 10.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0wtkl"]
 atlas = ExtResource("2_1mtmd")
@@ -70,6 +100,14 @@ size = Vector2(38, 100)
 collision_layer = 15
 collision_mask = 15
 script = ExtResource("1_pyhi2")
+
+[node name="Claw" type="AnimatedSprite2D" parent="." unique_id=1275385871]
+unique_name_in_owner = true
+position = Vector2(27.000004, 13.000002)
+scale = Vector2(1.7592593, 1.7592592)
+sprite_frames = SubResource("SpriteFrames_ga5kc")
+animation = &"swipe"
+frame_progress = 0.445506
 
 [node name="HeroCat" type="AnimatedSprite2D" parent="." unique_id=394716228]
 unique_name_in_owner = true
