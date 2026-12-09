@@ -94,7 +94,7 @@ animations = [{
 size = Vector2(46, 111)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e78ct"]
-size = Vector2(38, 100)
+size = Vector2(37, 51)
 
 [node name="HeroCat" type="CharacterBody2D" unique_id=1710785071]
 collision_layer = 15
@@ -107,7 +107,7 @@ position = Vector2(27.000004, 13.000002)
 scale = Vector2(1.7592593, 1.7592592)
 sprite_frames = SubResource("SpriteFrames_ga5kc")
 animation = &"swipe"
-frame_progress = 0.445506
+frame_progress = 0.955096
 
 [node name="HeroCat" type="AnimatedSprite2D" parent="." unique_id=394716228]
 unique_name_in_owner = true
@@ -122,8 +122,11 @@ frame_progress = 0.83651555
 position = Vector2(1, 1.5)
 shape = SubResource("RectangleShape2D_ga5kc")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1051299651]
+[node name="ClawArea2D" type="Area2D" parent="." unique_id=1051299651]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=414233396]
-position = Vector2(-2, -7)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClawArea2D" unique_id=414233396]
+position = Vector2(20.5, 12.5)
 shape = SubResource("RectangleShape2D_e78ct")
+
+[connection signal="area_shape_entered" from="ClawArea2D" to="." method="_on_claw_area_2d_area_shape_entered"]
+[connection signal="body_shape_entered" from="ClawArea2D" to="." method="_on_claw_area_2d_body_shape_entered"]

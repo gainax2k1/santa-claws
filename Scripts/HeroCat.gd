@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
-const SPEED = 100.0
+const SPEED = 300.0
 
 @export var gravity = 3000
 @export var jump_speed = -3000
@@ -65,3 +65,17 @@ func move_hero(delta): ## recieves inputs and moves hero-cat
 	#else:
 	velocity.y += gravity * delta
 	move_and_slide()
+
+
+func _on_claw_area_2d_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+	print("area_rid:", area_rid)
+	print("area: ", area)
+	print("area_shape_index: ", area_shape_index)
+	print("local_shape_index: ", local_shape_index)
+
+
+func _on_claw_area_2d_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
+	print("body_rid: ", body_rid)
+	print("body: ", body)
+	print("body_shape_index: ", body_shape_index)
+	print("local_shape_index: ", local_shape_index)

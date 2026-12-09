@@ -117,7 +117,7 @@ scale = Vector2(0.0221094, 1)
 texture = ExtResource("2_0dv0i")
 
 [node name="DoorInside" type="Sprite2D" parent="WallFloorboard2" unique_id=1054703345]
-position = Vector2(1.367836, -49.024002)
+position = Vector2(1.3678284, -38.78401)
 scale = Vector2(0.053280946, 2.7264)
 texture = ExtResource("4_0xsiy")
 

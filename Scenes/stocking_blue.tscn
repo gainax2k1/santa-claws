@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://brnab1abgat4a"]
+
+[ext_resource type="Texture2D" uid="uid://cvcnm4xyuuken" path="res://Graphics/stocking-blue.png" id="1_4ug2h"]
+[ext_resource type="Script" uid="uid://c6o88nlifkvgx" path="res://Scripts/stocking_blue.gd" id="2_yxma3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ga5kc"]
+radius = 14.285645
+height = 58.285645
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e78ct"]
+radius = 31.0
+height = 120.0
+
+[node name="StockingBlueRigidBody" type="RigidBody2D" unique_id=1007979916]
+can_sleep = false
+freeze = true
+freeze_mode = 1
+script = ExtResource("2_yxma3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=190131094]
+scale = Vector2(1.75, 1.75)
+shape = SubResource("CapsuleShape2D_ga5kc")
+
+[node name="StockingBlueSprite" type="Sprite2D" parent="." unique_id=1900989376]
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("1_4ug2h")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=70051599]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1648139213]
+shape = SubResource("CapsuleShape2D_e78ct")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
