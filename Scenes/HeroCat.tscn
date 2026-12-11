@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://n1nqo70k73o5" path="res://Graphics/santa-cat-Sheet.png" id="2_1mtmd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e78ct"]
-size = Vector2(13.000002, 52.999996)
+size = Vector2(23.499992, 101.999985)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hkrfj"]
 atlas = ExtResource("2_0wtkl")
@@ -97,9 +97,9 @@ animations = [{
 size = Vector2(46, 111)
 
 [node name="HeroCat" type="CharacterBody2D" unique_id=1710785071]
-collision_layer = 15
-collision_mask = 15
+collision_layer = 2
 script = ExtResource("1_pyhi2")
+jump_speed = -2000
 swipe_force = 300
 
 [node name="ClawBody" type="Area2D" parent="." unique_id=19822874]
@@ -107,11 +107,11 @@ unique_name_in_owner = true
 position = Vector2(31.999998, -1.9073486e-06)
 scale = Vector2(1.0000001, 1.0000001)
 disable_mode = 1
-collision_layer = 15
-collision_mask = 15
+collision_layer = 2
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClawBody" unique_id=414233396]
-position = Vector2(3.8146973e-06, 1.9073486e-06)
+position = Vector2(5.250002, 4.0000014)
 shape = SubResource("RectangleShape2D_e78ct")
 
 [node name="Claw" type="AnimatedSprite2D" parent="." unique_id=1275385871]

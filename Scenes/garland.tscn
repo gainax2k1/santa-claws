@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://fvfxe61wi32"]
 
-[ext_resource type="Script" uid="uid://dxkee27vq6o8k" path="res://Scripts/garland.gd" id="1_741mg"]
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_741mg"]
 [ext_resource type="Texture2D" uid="uid://jl2d3s5bk0mf" path="res://Graphics/garland.png" id="1_af1fg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h7hw4"]
@@ -10,10 +10,9 @@ absorbent = true
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ga5kc"]
 size = Vector2(92, 15)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e78ct"]
-size = Vector2(96, 19)
-
 [node name="Garland" type="RigidBody2D" unique_id=1405999766]
+collision_layer = 4
+collision_mask = 5
 physics_material_override = SubResource("PhysicsMaterial_h7hw4")
 can_sleep = false
 freeze = true
@@ -26,11 +25,3 @@ shape = SubResource("RectangleShape2D_ga5kc")
 [node name="Garland" type="Sprite2D" parent="." unique_id=2088259892]
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("1_af1fg")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1705647757]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1446761733]
-position = Vector2(0, 0.5)
-shape = SubResource("RectangleShape2D_e78ct")
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

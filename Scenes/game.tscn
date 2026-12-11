@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dmm1ehpmcliiy" path="res://Scenes/HeroCat.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://bo472vjktj25v" path="res://Scenes/lights_flashing.tscn" id="7_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://fvfxe61wi32" path="res://Scenes/garland.tscn" id="8_v158k"]
+[ext_resource type="PackedScene" uid="uid://bnari5njh5r60" path="res://Scenes/camera.tscn" id="10_ldgsr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1mtmd"]
 size = Vector2(6110, 20)
@@ -30,8 +31,7 @@ position = Vector2(-4, 2)
 [node name="FloorOB" type="StaticBody2D" parent="wallBackground" unique_id=623475669]
 position = Vector2(4, -2)
 disable_mode = 1
-collision_layer = 15
-collision_mask = 15
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="wallBackground/FloorOB" unique_id=1160258807]
 position = Vector2(3045, 641)
@@ -63,68 +63,75 @@ shape = SubResource("RectangleShape2D_1mtmd")
 
 [node name="StockingBlue" parent="." unique_id=1900989376 instance=ExtResource("3_wowpa")]
 position = Vector2(2071.0002, 411.00003)
+collision_layer = 4
+collision_mask = 5
+ObjHP = 40
 
 [node name="StockingRed" parent="." unique_id=2144240423 instance=ExtResource("4_i6g32")]
 position = Vector2(2169, 403.99997)
+ObjHP = 40
 
 [node name="StockingRed2" parent="." unique_id=1185904846 instance=ExtResource("4_i6g32")]
 position = Vector2(2247, 408)
+ObjHP = 40
 
 [node name="StockingRed3" parent="." unique_id=125204602 instance=ExtResource("4_i6g32")]
 position = Vector2(2324, 411)
+ObjHP = 40
 
 [node name="GiftBlue" parent="." unique_id=1410699893 instance=ExtResource("5_i6g32")]
 position = Vector2(2504, 600)
+ObjHP = 60
 
 [node name="HeroCat" parent="." unique_id=1710785071 instance=ExtResource("5_wowpa")]
+unique_name_in_owner = true
 position = Vector2(146, 505)
 scale = Vector2(2, 2)
-collision_layer = 255
-collision_mask = 255
-platform_wall_layers = 255
+disable_mode = 1
+collision_mask = 5
+platform_floor_layers = 4294967045
+platform_wall_layers = 4
 
-[node name="Camera2D" type="Camera2D" parent="HeroCat" unique_id=1124762160]
-position = Vector2(3.5, -105)
+[node name="Camera" parent="HeroCat" unique_id=395997972 instance=ExtResource("10_ldgsr")]
+position = Vector2(7.5, -60)
 scale = Vector2(0.5, 0.5)
-zoom = Vector2(0.9, 0.9)
-
-[node name="CheckButton" type="CheckButton" parent="HeroCat/Camera2D" unique_id=862160997]
-offset_left = 436.0
-offset_top = -345.0
-offset_right = 583.0
-offset_bottom = -301.0
-focus_mode = 0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-text = "Mute Music"
 
 [node name="Garland" parent="." unique_id=1405999766 instance=ExtResource("8_v158k")]
 position = Vector2(463, 337)
+ObjHP = 20
 
 [node name="Garland2" parent="." unique_id=1674036923 instance=ExtResource("8_v158k")]
 position = Vector2(566, 339)
+ObjHP = 20
 
 [node name="Garland3" parent="." unique_id=158345292 instance=ExtResource("8_v158k")]
 position = Vector2(461, 236)
+ObjHP = 20
 
 [node name="Garland4" parent="." unique_id=956258153 instance=ExtResource("8_v158k")]
 position = Vector2(566, 238)
+ObjHP = 20
 
 [node name="Garland5" parent="." unique_id=920469819 instance=ExtResource("8_v158k")]
 position = Vector2(463, 137)
+ObjHP = 20
 
 [node name="Garland6" parent="." unique_id=734149867 instance=ExtResource("8_v158k")]
 position = Vector2(567, 139)
+ObjHP = 20
 
 [node name="lights_flashing2" parent="." unique_id=876251414 instance=ExtResource("7_1l0tm")]
 position = Vector2(462, 245)
+ObjHP = 30
 
 [node name="lights_flashing3" parent="." unique_id=1413231698 instance=ExtResource("7_1l0tm")]
 position = Vector2(563, 245)
+ObjHP = 30
 
 [node name="lights_flashing4" parent="." unique_id=630549038 instance=ExtResource("7_1l0tm")]
 position = Vector2(461, 343)
+ObjHP = 30
 
 [node name="lights_flashing5" parent="." unique_id=1144930976 instance=ExtResource("7_1l0tm")]
 position = Vector2(567, 346)
-
-[connection signal="toggled" from="HeroCat/Camera2D/CheckButton" to="." method="_on_check_button_toggled"]
+ObjHP = 30

@@ -12,4 +12,5 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
+	GameManager.bg_music_play("res://Audio/shoveling_beat.ogg")
 	GameManager.change_scene("res://Scenes/game.tscn")

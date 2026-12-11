@@ -1,31 +1,16 @@
 extends CharacterBody2D
 class_name Player
 
-const SPEED = 300.0
-
-@export var gravity = 3000 ## probably constant?
-@export var jump_speed = -1000 ## change with upgrades
-@export var swipe_force = 1000 ## force applied to object when swiping, change with upgrades
+@export var GRAVITY = 3000 ## probably constant?
+@export var swipe_force = 1000 ## force applied to object when swiping, seperate from HP_damage.
 
 func _ready() -> void:
-	#position = GameManager.player_spawn_position
-	pass
-	
-func _process(delta: float) -> void: ## prolly save to remove
-	if Input.is_action_pressed("ui_accept"):
-		%Claw.visible = true
-		%Claw.play("swipe")
-		GameManager.swiping = true
-	else:
-		%Claw.visible = false
-		GameManager.swiping = false
-		
-			
+	position = GameManager.player_spawn_position
 
 func _physics_process(delta: float) -> void:
 	move_hero(delta)
 	swipe_action()
-		
+
 func stop_hero() -> void:
 	%HeroCat.stop()
 	%HeroCat.frame = 0
@@ -40,9 +25,9 @@ func move_hero(delta): ## recieves inputs and moves hero-cat
 	var direction := Input.get_axis("ui_left", "ui_right")
 
 	#velocity = move_vector * SPEED
-	velocity.x = direction * SPEED
+	velocity.x = direction * GameManager.player_speed
 
-	if velocity == Vector2(0,0):
+	if velocity.x == 0:
 		stop_hero()
 	else:
 		if velocity.x < 0:
@@ -57,14 +42,14 @@ func move_hero(delta): ## recieves inputs and moves hero-cat
 			%ClawBody.position = Vector2(32.5, 0)
 		%HeroCat.play("walking")
 	if jump and is_on_floor():
-		velocity.y = jump_speed
+		velocity.y = GameManager.player_jump
 		
-	velocity.y += gravity * delta
+	velocity.y += GRAVITY * delta
 	move_and_slide()
+
 
 func swipe_action() -> void:
 	if Input.is_action_just_pressed("ui_accept"): # if GameManager.swiping:
-		
 		%Claw.visible = true
 		%Claw.play("swipe")
 		GameManager.swiping = true
@@ -75,22 +60,13 @@ func swipe_action() -> void:
 				# adjust impulse depending on direction herocat is facing
 				var facing_dir = -1.0 if %HeroCat.flip_h else 1.0
 				var impulse = Vector2(facing_dir, -0.3).normalized() * swipe_force ## -0.3 adjust the impact upwards
-				body.apply_central_impulse(impulse)
+				# Unfreeze and apply impulse 		
+				if body.has_method("on_swiped"):
+					body.on_swiped(impulse)
+				else:
+					body.freeze = false
+					body.apply_impulse(impulse)
 
 	elif not Input.is_action_pressed("ui_accept"):
 		%Claw.visible = false
 		GameManager.swiping = false
-
-func _on_claw_area_2d_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
-	print("area_rid:", area_rid)
-	print("area: ", area)
-	print("area_shape_index: ", area_shape_index)
-	print("local_shape_index: ", local_shape_index)
-
-
-func _on_claw_area_2d_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
-	print("body_rid: ", body_rid)
-	print("body: ", body)
-	print("body_shape_index: ", body_shape_index)
-	print("local_shape_index: ", local_shape_index)
-	

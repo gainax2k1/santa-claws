@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://b6kkn14hpo0tf"]
 
-[ext_resource type="Script" uid="uid://ee5i10k0a6pb" path="res://Scripts/gift_blue.gd" id="1_5hdho"]
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_5hdho"]
 [ext_resource type="Texture2D" uid="uid://uybobncbbqbk" path="res://Graphics/gift-blue.png" id="1_e1wfl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ga5kc"]
 size = Vector2(121, 89)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxicm"]
-size = Vector2(68, 50)
-
 [node name="GiftBlue" type="RigidBody2D" unique_id=1410699893]
+collision_layer = 4
+collision_mask = 5
 can_sleep = false
 freeze = true
 script = ExtResource("1_5hdho")
@@ -22,11 +21,3 @@ shape = SubResource("RectangleShape2D_ga5kc")
 position = Vector2(1, -4)
 scale = Vector2(2, 2)
 texture = ExtResource("1_e1wfl")
-
-[node name="Area2D" type="Area2D" parent="GiftBlue" unique_id=794031575]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GiftBlue/Area2D" unique_id=2033580178]
-position = Vector2(0, 8)
-shape = SubResource("RectangleShape2D_cxicm")
-
-[connection signal="body_entered" from="GiftBlue/Area2D" to="." method="_on_area_2d_body_entered"]

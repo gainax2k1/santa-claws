@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://bnari5njh5r60"]
+
+[ext_resource type="Script" uid="uid://deqsvqgcomgp" path="res://Scripts/camera.gd" id="1_375tr"]
+[ext_resource type="Texture2D" uid="uid://bxhgoa8mwgsum" path="res://Graphics/Dialog-box-green.png" id="2_f1cf7"]
+[ext_resource type="AudioStream" uid="uid://di88ytaamotpm" path="res://Audio/shopping.ogg" id="2_xfji6"]
+[ext_resource type="Texture2D" uid="uid://bew84xodglhee" path="res://Graphics/Dialog-box-blue.png" id="3_mhsga"]
+[ext_resource type="AudioStream" uid="uid://dfrngdjqem8k2" path="res://Audio/whistle.ogg" id="3_x3vey"]
+
+[node name="Camera" type="Camera2D" unique_id=395997972]
+process_mode = 3
+script = ExtResource("1_375tr")
+metadata/_edit_horizontal_guides_ = [-38.0, 34.0]
+metadata/_edit_vertical_guides_ = [-299.0, 297.0]
+
+[node name="CheckButton" type="CheckButton" parent="." unique_id=1702619882]
+offset_left = 389.0
+offset_top = -298.0
+offset_right = 536.0
+offset_bottom = -254.0
+focus_mode = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "Mute Music"
+
+[node name="PtsLabel" type="Label" parent="." unique_id=1818272898]
+unique_name_in_owner = true
+offset_left = -514.0
+offset_top = -296.0
+offset_right = -310.0
+offset_bottom = -273.0
+theme_override_font_sizes/font_size = 24
+text = "Points: "
+
+[node name="Timer" type="Timer" parent="." unique_id=41827176]
+unique_name_in_owner = true
+
+[node name="TimerLabel" type="Label" parent="." unique_id=1794123102]
+unique_name_in_owner = true
+offset_left = -94.0
+offset_top = -296.0
+offset_right = 94.0
+offset_bottom = -194.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Timer"
+horizontal_alignment = 1
+
+[node name="ShopAudio" type="AudioStreamPlayer2D" parent="." unique_id=1528943254]
+unique_name_in_owner = true
+stream = ExtResource("2_xfji6")
+
+[node name="WhistlePlayer" type="AudioStreamPlayer2D" parent="." unique_id=774807749]
+unique_name_in_owner = true
+stream = ExtResource("3_x3vey")
+
+[node name="DialogBox" type="Sprite2D" parent="." unique_id=203662615]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, -164)
+texture = ExtResource("2_f1cf7")
+
+[node name="Label" type="Label" parent="DialogBox" unique_id=395881290]
+offset_left = -270.0
+offset_top = -46.0
+offset_right = 269.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 64
+text = "Times Up!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShopWindow" type="Sprite2D" parent="." unique_id=545392316]
+unique_name_in_owner = true
+visible = false
+position = Vector2(6.9999995, 66)
+scale = Vector2(1, 1.921875)
+texture = ExtResource("3_mhsga")
+
+[node name="UpgradePower" type="Button" parent="ShopWindow" unique_id=175280617]
+unique_name_in_owner = true
+offset_left = -298.0
+offset_top = -50.471546
+offset_right = -28.0
+offset_bottom = -19.471546
+text = "Stronger Swipe - 10 pts."
+
+[node name="UpgradeTime" type="Button" parent="ShopWindow" unique_id=1724401167]
+unique_name_in_owner = true
+offset_left = 18.0
+offset_top = -50.741035
+offset_right = 297.0
+offset_bottom = -19.633465
+text = "More Time - 10 pts.
+"
+
+[node name="UpgradeJump" type="Button" parent="ShopWindow" unique_id=389890000]
+unique_name_in_owner = true
+offset_left = -298.0
+offset_top = -13.008133
+offset_right = -30.0
+offset_bottom = 17.991869
+text = "Jump Higher - 10 pts."
+
+[node name="UpgradeSpeed" type="Button" parent="ShopWindow" unique_id=1184860085]
+unique_name_in_owner = true
+offset_left = 19.000002
+offset_top = -12.60804
+offset_right = 297.0
+offset_bottom = 18.39196
+text = "Move Faster - 10 pts."
+
+[node name="NextRound" type="Button" parent="ShopWindow" unique_id=462527283]
+unique_name_in_owner = true
+offset_left = -108.00001
+offset_top = 19.772358
+offset_right = 94.99998
+offset_bottom = 57.772358
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9411765)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 21
+text = "Next Round  >"
+flat = true
+
+[connection signal="toggled" from="CheckButton" to="." method="_on_check_button_toggled"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="ShopWindow/UpgradePower" to="." method="_on_upgrade_power_pressed"]
+[connection signal="pressed" from="ShopWindow/UpgradeTime" to="." method="_on_upgrade_time_pressed"]
+[connection signal="pressed" from="ShopWindow/UpgradeJump" to="." method="_on_upgrade_jump_pressed"]
+[connection signal="pressed" from="ShopWindow/UpgradeSpeed" to="." method="_on_upgrade_speed_pressed"]
+[connection signal="pressed" from="ShopWindow/NextRound" to="." method="_on_next_round_pressed"]
