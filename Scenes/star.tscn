@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dse4khmcvh57p"]
+
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_3vu41"]
+[ext_resource type="Texture2D" uid="uid://dpnwcqrtpw284" path="res://Graphics/star.png" id="1_d0spr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga5kc"]
+size = Vector2(30, 27)
+
+[node name="Star" type="RigidBody2D" unique_id=556637054]
+collision_layer = 4
+collision_mask = 5
+can_sleep = false
+freeze = true
+script = ExtResource("1_3vu41")
+ObjHP = 60
+ObjValue = 30
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=425150730]
+position = Vector2(-2, 3.5)
+shape = SubResource("RectangleShape2D_ga5kc")
+
+[node name="Star" type="Sprite2D" parent="." unique_id=393898742]
+position = Vector2(0, 1)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("1_d0spr")

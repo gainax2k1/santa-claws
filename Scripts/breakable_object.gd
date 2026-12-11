@@ -17,12 +17,12 @@ func on_swiped(impulse: Vector2) -> void:
 		freeze = false
 		await get_tree().physics_frame
 	take_damage(impulse)
-	apply_central_impulse(impulse)
+	apply_impulse(impulse)
 
 func take_damage(impulse : Vector2) -> void:
 	ObjHP -= GameManager.swipe_DMG
 	if ObjHP <= 0:
-		GameManager.player_points += 10
+		GameManager.player_points += ObjValue
 		destroy_obj()
 	else:
 		flash_damage()
@@ -37,7 +37,18 @@ func flash_damage() -> void:
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.15)
 
 func destroy_obj() -> void:
-	# Spawn the smoke/debris effect if one is assigned
+	# Loop through all children attached to this big object
+	for child in get_children():
+		if child is RigidBody2D:
+			# reparent 
+			child.reparent(get_parent(), true)
+			# Unfreeze  children
+			child.set_deferred("freeze", false)
+			# scatter impulse
+			var scatter = Vector2(randf_range(-150, 150), randf_range(-200, -50))
+			child.apply_impulse(scatter)
+			
+			
 	if break_effect:
 		var effect = break_effect.instantiate()
 		effect.global_position = global_position

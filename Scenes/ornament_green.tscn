@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dq37kfra0pwh3"]
+
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_map8g"]
+[ext_resource type="Texture2D" uid="uid://b0v3g3idyrejp" path="res://Graphics/ornament-green.png" id="2_275tw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ga5kc"]
+radius = 14.866069
+
+[node name="ornament_green" type="RigidBody2D" unique_id=378984961]
+collision_layer = 4
+collision_mask = 5
+can_sleep = false
+freeze = true
+script = ExtResource("1_map8g")
+ObjHP = 10
+ObjValue = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=17921792]
+shape = SubResource("CircleShape2D_ga5kc")
+
+[node name="OrnamentGreen" type="Sprite2D" parent="." unique_id=141494819]
+position = Vector2(-1.7881395e-07, -4.999999)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2_275tw")

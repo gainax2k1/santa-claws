@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bek2hhfq56djg"]
+
+[ext_resource type="Texture2D" uid="uid://b3vvmgigp2qbi" path="res://Graphics/gift-red.png" id="1_dlhjh"]
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_r5qf5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga5kc"]
+size = Vector2(158, 115)
+
+[node name="Gift_red" type="RigidBody2D" unique_id=527157802]
+collision_layer = 4
+collision_mask = 5
+can_sleep = false
+freeze = true
+script = ExtResource("1_r5qf5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=788507309]
+position = Vector2(-1, 20.5)
+shape = SubResource("RectangleShape2D_ga5kc")
+
+[node name="GiftRed" type="Sprite2D" parent="." unique_id=69215746]
+position = Vector2(-4.7683716e-07, -1.9073486e-06)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_dlhjh")

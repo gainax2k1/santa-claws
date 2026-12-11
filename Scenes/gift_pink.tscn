@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cj2oq5vx5uudq"]
+
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_4kd1b"]
+[ext_resource type="Texture2D" uid="uid://wibsr1t1m0bd" path="res://Graphics/gift-pink.png" id="1_54mvu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga5kc"]
+size = Vector2(246, 55)
+
+[node name="Gift_pink" type="RigidBody2D" unique_id=929928152]
+collision_layer = 4
+collision_mask = 5
+can_sleep = false
+freeze = true
+script = ExtResource("1_4kd1b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=490638481]
+position = Vector2(-2, -0.5)
+shape = SubResource("RectangleShape2D_ga5kc")
+
+[node name="GiftPink" type="Sprite2D" parent="." unique_id=1352972081]
+position = Vector2(-1, -1)
+scale = Vector2(2, 2)
+texture = ExtResource("1_54mvu")

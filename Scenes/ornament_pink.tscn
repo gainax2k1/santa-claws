@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://7xh7i3osxkbl"]
+
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_cnt3m"]
+[ext_resource type="Texture2D" uid="uid://c4tmvj48g60l8" path="res://Graphics/ornament-pink.png" id="2_irsjs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ga5kc"]
+radius = 15.0
+
+[node name="ornament_pink" type="RigidBody2D" unique_id=968017222]
+collision_layer = 4
+collision_mask = 5
+can_sleep = false
+freeze = true
+script = ExtResource("1_cnt3m")
+ObjHP = 10
+ObjValue = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1625466331]
+shape = SubResource("CircleShape2D_ga5kc")
+
+[node name="OrnamentPink" type="Sprite2D" parent="." unique_id=1510015879]
+position = Vector2(-2.3841858e-07, -7)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("2_irsjs")

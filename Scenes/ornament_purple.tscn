@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://be6dcmpfuviyp"]
+
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_vwuv6"]
+[ext_resource type="Texture2D" uid="uid://d2aol4awcflae" path="res://Graphics/ornament-purple.png" id="2_se7nq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ga5kc"]
+
+[node name="ornament_purple" type="RigidBody2D" unique_id=563920086]
+collision_layer = 4
+collision_mask = 5
+can_sleep = false
+freeze = true
+script = ExtResource("1_vwuv6")
+ObjHP = 10
+ObjValue = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=461159186]
+shape = SubResource("CircleShape2D_ga5kc")
+
+[node name="OrnamentPurple" type="Sprite2D" parent="." unique_id=1559071866]
+position = Vector2(-2, -1)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("2_se7nq")

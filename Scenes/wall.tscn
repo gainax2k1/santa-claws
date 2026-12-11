@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://g2ilp76rwwme"]
 
+[ext_resource type="Texture2D" uid="uid://ct026o7dw6g18" path="res://Graphics/pine-tree.png" id="1_18a63"]
 [ext_resource type="Texture2D" uid="uid://dkpst1sjdif1p" path="res://Graphics/wall-floorboard2.png" id="1_m8ojb"]
 [ext_resource type="Texture2D" uid="uid://cnksei4n5k2kh" path="res://Graphics/window.png" id="2_0dv0i"]
 [ext_resource type="Texture2D" uid="uid://onsqhkr85its" path="res://Graphics/wall2.png" id="2_0xsiy"]
@@ -45,6 +46,26 @@ animations = [{
 }]
 
 [node name="wall" type="Node2D" unique_id=990517285]
+
+[node name="PineTree" type="Sprite2D" parent="." unique_id=1284533671]
+position = Vector2(402, 362)
+texture = ExtResource("1_18a63")
+
+[node name="PineTree2" type="Sprite2D" parent="." unique_id=2066235739]
+position = Vector2(1659, 426)
+texture = ExtResource("1_18a63")
+
+[node name="PineTree3" type="Sprite2D" parent="." unique_id=1020610245]
+position = Vector2(2889, 164)
+texture = ExtResource("1_18a63")
+
+[node name="PineTree4" type="Sprite2D" parent="." unique_id=1725130830]
+position = Vector2(3934, 457)
+texture = ExtResource("1_18a63")
+
+[node name="PineTree5" type="Sprite2D" parent="." unique_id=2104883077]
+position = Vector2(5295, 168)
+texture = ExtResource("1_18a63")
 
 [node name="WallFloorboard2" type="Sprite2D" parent="." unique_id=2063567592]
 position = Vector2(3055, 551.49994)

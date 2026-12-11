@@ -18,13 +18,13 @@ var scene_previous : String = "res://Scenes/game.tscn" ## string "res://Scenes/.
 
 # Upgradeables
 @export var swipe_DMG : int = 5 ## ammount of damage done by swipe, upgradeable
-@export var swipe_DMG_price : int = 20 ## Price to upgrade swipe dmg
+@export var swipe_DMG_price : int = 50 ## Price to upgrade swipe dmg
 @export var player_speed = 300.0 ## How fast player moves
-@export var player_speed_price : int = 100 ## price to upgrade player speed
-@export var player_jump = -200  ## how high player can jump
-@export var player_jump_price : int = 20 ## price to upgrade jump
-@export var timer_max : float = 10.0 ## amount of time on the clock for the round, to be determined by player lvl...?
-@export var timer_max_price : int = 100 ## price to upgrade timer
+@export var player_speed_price : int = 200 ## price to upgrade player speed
+@export var player_jump = -500  ## how high player can jump
+@export var player_jump_price : int = 200 ## price to upgrade jump
+@export var timer_max : float = 30.0 ## amount of time on the clock for the round, to be determined by player lvl...?
+@export var timer_max_price : int = 200 ## price to upgrade timer
 
 func bg_music_play(track_name : String = "res://Audio/jingle_bells_beat.ogg") -> void: ## recieves "res://Audio/Music/...ogg"
 	if track_name != "":

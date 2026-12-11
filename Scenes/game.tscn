@@ -10,6 +10,17 @@
 [ext_resource type="PackedScene" uid="uid://bo472vjktj25v" path="res://Scenes/lights_flashing.tscn" id="7_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://fvfxe61wi32" path="res://Scenes/garland.tscn" id="8_v158k"]
 [ext_resource type="PackedScene" uid="uid://bnari5njh5r60" path="res://Scenes/camera.tscn" id="10_ldgsr"]
+[ext_resource type="PackedScene" uid="uid://cj2oq5vx5uudq" path="res://Scenes/gift_pink.tscn" id="11_o5yvi"]
+[ext_resource type="PackedScene" uid="uid://bek2hhfq56djg" path="res://Scenes/gift_red.tscn" id="12_rku1e"]
+[ext_resource type="PackedScene" uid="uid://iw5godwscwve" path="res://Scenes/xmas_tree.tscn" id="13_rfjv2"]
+[ext_resource type="PackedScene" uid="uid://dse4khmcvh57p" path="res://Scenes/star.tscn" id="14_1phco"]
+[ext_resource type="PackedScene" uid="uid://dv7xnqn67ldm3" path="res://Scenes/ornament_blue.tscn" id="15_nb51f"]
+[ext_resource type="PackedScene" uid="uid://dq37kfra0pwh3" path="res://Scenes/ornament_green.tscn" id="15_nnt18"]
+[ext_resource type="PackedScene" uid="uid://cceo0becx2fo6" path="res://Scenes/ornament_orange.tscn" id="17_ewbju"]
+[ext_resource type="PackedScene" uid="uid://7xh7i3osxkbl" path="res://Scenes/ornament_pink.tscn" id="18_85qyi"]
+[ext_resource type="PackedScene" uid="uid://be6dcmpfuviyp" path="res://Scenes/ornament_purple.tscn" id="19_iivbl"]
+[ext_resource type="PackedScene" uid="uid://b20idfdxfhdgj" path="res://Scenes/ornament_red.tscn" id="20_7nbq1"]
+[ext_resource type="PackedScene" uid="uid://cbx836e3qkn8h" path="res://Scenes/ornament_yellow.tscn" id="21_exi56"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1mtmd"]
 size = Vector2(6110, 20)
@@ -26,7 +37,7 @@ position = Vector2(0, -2)
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1181707442]
 
 [node name="wallBackground" parent="." unique_id=990517285 instance=ExtResource("2_qxrlw")]
-position = Vector2(-4, 2)
+position = Vector2(-5, 2)
 
 [node name="FloorOB" type="StaticBody2D" parent="wallBackground" unique_id=623475669]
 position = Vector2(4, -2)
@@ -34,7 +45,7 @@ disable_mode = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="wallBackground/FloorOB" unique_id=1160258807]
-position = Vector2(3045, 641)
+position = Vector2(3045, 652)
 shape = SubResource("RectangleShape2D_1mtmd")
 
 [node name="LeftOB" type="StaticBody2D" parent="wallBackground" unique_id=1239905243]
@@ -66,22 +77,27 @@ position = Vector2(2071.0002, 411.00003)
 collision_layer = 4
 collision_mask = 5
 ObjHP = 40
+ObjValue = 20
 
 [node name="StockingRed" parent="." unique_id=2144240423 instance=ExtResource("4_i6g32")]
 position = Vector2(2169, 403.99997)
 ObjHP = 40
+ObjValue = 20
 
 [node name="StockingRed2" parent="." unique_id=1185904846 instance=ExtResource("4_i6g32")]
 position = Vector2(2247, 408)
 ObjHP = 40
+ObjValue = 20
 
 [node name="StockingRed3" parent="." unique_id=125204602 instance=ExtResource("4_i6g32")]
 position = Vector2(2324, 411)
 ObjHP = 40
+ObjValue = 20
 
 [node name="GiftBlue" parent="." unique_id=1410699893 instance=ExtResource("5_i6g32")]
-position = Vector2(2504, 600)
+position = Vector2(2473, 581)
 ObjHP = 60
+ObjValue = 30
 
 [node name="HeroCat" parent="." unique_id=1710785071 instance=ExtResource("5_wowpa")]
 unique_name_in_owner = true
@@ -99,39 +115,420 @@ scale = Vector2(0.5, 0.5)
 [node name="Garland" parent="." unique_id=1405999766 instance=ExtResource("8_v158k")]
 position = Vector2(463, 337)
 ObjHP = 20
+ObjValue = 10
+
+[node name="Garland19" parent="." unique_id=817996211 instance=ExtResource("8_v158k")]
+position = Vector2(1550, 338)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland20" parent="." unique_id=1289743687 instance=ExtResource("8_v158k")]
+position = Vector2(1653, 340)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland21" parent="." unique_id=1751321101 instance=ExtResource("8_v158k")]
+position = Vector2(1548, 237)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland22" parent="." unique_id=255267247 instance=ExtResource("8_v158k")]
+position = Vector2(1653, 239)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland23" parent="." unique_id=285791890 instance=ExtResource("8_v158k")]
+position = Vector2(1550, 138)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland24" parent="." unique_id=472357338 instance=ExtResource("8_v158k")]
+position = Vector2(1654, 140)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing14" parent="." unique_id=608178825 instance=ExtResource("7_1l0tm")]
+position = Vector2(1549, 246)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing15" parent="." unique_id=1568438145 instance=ExtResource("7_1l0tm")]
+position = Vector2(1650, 246)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing16" parent="." unique_id=1748406621 instance=ExtResource("7_1l0tm")]
+position = Vector2(1548, 344)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing17" parent="." unique_id=1267565133 instance=ExtResource("7_1l0tm")]
+position = Vector2(1654, 347)
+ObjHP = 30
+ObjValue = 10
+
+[node name="Garland13" parent="." unique_id=281688784 instance=ExtResource("8_v158k")]
+position = Vector2(2726, 330)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland14" parent="." unique_id=451771344 instance=ExtResource("8_v158k")]
+position = Vector2(2829, 332)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland15" parent="." unique_id=371218360 instance=ExtResource("8_v158k")]
+position = Vector2(2724, 229)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland16" parent="." unique_id=732107877 instance=ExtResource("8_v158k")]
+position = Vector2(2829, 231)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland17" parent="." unique_id=232061876 instance=ExtResource("8_v158k")]
+position = Vector2(2726, 130)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland18" parent="." unique_id=740527678 instance=ExtResource("8_v158k")]
+position = Vector2(2830, 132)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing10" parent="." unique_id=1079769604 instance=ExtResource("7_1l0tm")]
+position = Vector2(2725, 238)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing11" parent="." unique_id=1658547375 instance=ExtResource("7_1l0tm")]
+position = Vector2(2826, 238)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing12" parent="." unique_id=701745093 instance=ExtResource("7_1l0tm")]
+position = Vector2(2724, 336)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing13" parent="." unique_id=1730871282 instance=ExtResource("7_1l0tm")]
+position = Vector2(2830, 339)
+ObjHP = 30
+ObjValue = 10
+
+[node name="Garland7" parent="." unique_id=886780070 instance=ExtResource("8_v158k")]
+position = Vector2(3876, 339)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland8" parent="." unique_id=1665083622 instance=ExtResource("8_v158k")]
+position = Vector2(3979, 341)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland9" parent="." unique_id=1663199489 instance=ExtResource("8_v158k")]
+position = Vector2(3874, 238)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland10" parent="." unique_id=126871217 instance=ExtResource("8_v158k")]
+position = Vector2(3979, 240)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland11" parent="." unique_id=1237701716 instance=ExtResource("8_v158k")]
+position = Vector2(3876, 137)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland12" parent="." unique_id=1455271779 instance=ExtResource("8_v158k")]
+position = Vector2(3980, 141)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing6" parent="." unique_id=559598678 instance=ExtResource("7_1l0tm")]
+position = Vector2(3875, 247)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing7" parent="." unique_id=350370520 instance=ExtResource("7_1l0tm")]
+position = Vector2(3976, 247)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing8" parent="." unique_id=1828285798 instance=ExtResource("7_1l0tm")]
+position = Vector2(3874, 345)
+ObjHP = 30
+ObjValue = 10
+
+[node name="Garland25" parent="." unique_id=1338510588 instance=ExtResource("8_v158k")]
+position = Vector2(5390, 329)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland26" parent="." unique_id=1026562088 instance=ExtResource("8_v158k")]
+position = Vector2(5493, 331)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland27" parent="." unique_id=682194910 instance=ExtResource("8_v158k")]
+position = Vector2(5388, 228)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland28" parent="." unique_id=1118088305 instance=ExtResource("8_v158k")]
+position = Vector2(5493, 230)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland29" parent="." unique_id=920242074 instance=ExtResource("8_v158k")]
+position = Vector2(5390, 129)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland30" parent="." unique_id=472714753 instance=ExtResource("8_v158k")]
+position = Vector2(5494, 131)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing18" parent="." unique_id=1527509108 instance=ExtResource("7_1l0tm")]
+position = Vector2(5389, 237)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing19" parent="." unique_id=1322703486 instance=ExtResource("7_1l0tm")]
+position = Vector2(5490, 237)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing20" parent="." unique_id=1235079113 instance=ExtResource("7_1l0tm")]
+position = Vector2(5388, 335)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing21" parent="." unique_id=1364278651 instance=ExtResource("7_1l0tm")]
+position = Vector2(5494, 338)
+ObjHP = 30
+ObjValue = 10
+
+[node name="lights_flashing9" parent="." unique_id=1593384222 instance=ExtResource("7_1l0tm")]
+position = Vector2(3980, 348)
+ObjHP = 30
+ObjValue = 10
 
 [node name="Garland2" parent="." unique_id=1674036923 instance=ExtResource("8_v158k")]
 position = Vector2(566, 339)
 ObjHP = 20
+ObjValue = 10
 
 [node name="Garland3" parent="." unique_id=158345292 instance=ExtResource("8_v158k")]
 position = Vector2(461, 236)
 ObjHP = 20
+ObjValue = 10
 
 [node name="Garland4" parent="." unique_id=956258153 instance=ExtResource("8_v158k")]
 position = Vector2(566, 238)
 ObjHP = 20
+ObjValue = 10
 
 [node name="Garland5" parent="." unique_id=920469819 instance=ExtResource("8_v158k")]
 position = Vector2(463, 137)
 ObjHP = 20
+ObjValue = 10
 
 [node name="Garland6" parent="." unique_id=734149867 instance=ExtResource("8_v158k")]
 position = Vector2(567, 139)
 ObjHP = 20
+ObjValue = 10
 
 [node name="lights_flashing2" parent="." unique_id=876251414 instance=ExtResource("7_1l0tm")]
 position = Vector2(462, 245)
 ObjHP = 30
+ObjValue = 10
 
 [node name="lights_flashing3" parent="." unique_id=1413231698 instance=ExtResource("7_1l0tm")]
 position = Vector2(563, 245)
 ObjHP = 30
+ObjValue = 10
 
 [node name="lights_flashing4" parent="." unique_id=630549038 instance=ExtResource("7_1l0tm")]
 position = Vector2(461, 343)
 ObjHP = 30
+ObjValue = 10
 
 [node name="lights_flashing5" parent="." unique_id=1144930976 instance=ExtResource("7_1l0tm")]
 position = Vector2(567, 346)
 ObjHP = 30
+ObjValue = 10
+
+[node name="Gift_pink" parent="." unique_id=929928152 instance=ExtResource("11_o5yvi")]
+position = Vector2(2684, 603)
+ObjHP = 100
+ObjValue = 75
+
+[node name="Gift_red" parent="." unique_id=527157802 instance=ExtResource("12_rku1e")]
+position = Vector2(2652, 489)
+ObjHP = 80
+ObjValue = 50
+
+[node name="Garland31" parent="." unique_id=938735216 instance=ExtResource("8_v158k")]
+position = Vector2(2067, 341)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland32" parent="." unique_id=1263339960 instance=ExtResource("8_v158k")]
+position = Vector2(2161, 341)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland33" parent="." unique_id=1007565241 instance=ExtResource("8_v158k")]
+position = Vector2(2256, 341)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Garland34" parent="." unique_id=502762813 instance=ExtResource("8_v158k")]
+position = Vector2(2350, 342)
+ObjHP = 20
+ObjValue = 10
+
+[node name="xmas_tree" parent="." unique_id=1990230485 instance=ExtResource("13_rfjv2")]
+position = Vector2(5703, 304)
+
+[node name="lights_flashing" parent="xmas_tree" unique_id=1651883264 instance=ExtResource("7_1l0tm")]
+position = Vector2(-80, 220)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing22" parent="xmas_tree" unique_id=47740775 instance=ExtResource("7_1l0tm")]
+position = Vector2(14, 195)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing23" parent="xmas_tree" unique_id=853154378 instance=ExtResource("7_1l0tm")]
+position = Vector2(89, 166)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing24" parent="xmas_tree" unique_id=1914860286 instance=ExtResource("7_1l0tm")]
+position = Vector2(-11, 150)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing25" parent="xmas_tree" unique_id=1167009720 instance=ExtResource("7_1l0tm")]
+position = Vector2(-87, 128)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing2" parent="xmas_tree" unique_id=912277985 instance=ExtResource("7_1l0tm")]
+position = Vector2(-2, 96)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing26" parent="xmas_tree" unique_id=224982493 instance=ExtResource("7_1l0tm")]
+position = Vector2(60, 67)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing27" parent="xmas_tree" unique_id=1185303876 instance=ExtResource("7_1l0tm")]
+position = Vector2(-39, 53)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing28" parent="xmas_tree" unique_id=907138648 instance=ExtResource("7_1l0tm")]
+position = Vector2(67, 16)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing29" parent="xmas_tree" unique_id=201865427 instance=ExtResource("7_1l0tm")]
+position = Vector2(-62, -5)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing30" parent="xmas_tree" unique_id=1826430108 instance=ExtResource("7_1l0tm")]
+position = Vector2(37, -44)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing31" parent="xmas_tree" unique_id=542103488 instance=ExtResource("7_1l0tm")]
+position = Vector2(-43, -80)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing32" parent="xmas_tree" unique_id=516530427 instance=ExtResource("7_1l0tm")]
+position = Vector2(41, -105)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing33" parent="xmas_tree" unique_id=2146093878 instance=ExtResource("7_1l0tm")]
+position = Vector2(-41, -133)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing34" parent="xmas_tree" unique_id=763465497 instance=ExtResource("7_1l0tm")]
+position = Vector2(28, -177)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing35" parent="xmas_tree" unique_id=1477403644 instance=ExtResource("7_1l0tm")]
+position = Vector2(-21, -207)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing36" parent="xmas_tree" unique_id=1908781491 instance=ExtResource("7_1l0tm")]
+position = Vector2(7, 241)
+ObjHP = 20
+ObjValue = 10
+
+[node name="lights_flashing37" parent="xmas_tree" unique_id=1168480225 instance=ExtResource("7_1l0tm")]
+position = Vector2(96, 259)
+ObjHP = 20
+ObjValue = 10
+
+[node name="Star" parent="xmas_tree" unique_id=556637054 instance=ExtResource("14_1phco")]
+position = Vector2(-4, -325)
+
+[node name="ornament_green" parent="xmas_tree" unique_id=378984961 instance=ExtResource("15_nnt18")]
+position = Vector2(123, 41)
+
+[node name="ornament-blue" parent="xmas_tree" unique_id=1152198260 instance=ExtResource("15_nb51f")]
+position = Vector2(-58, -34)
+
+[node name="ornament-blue2" parent="xmas_tree" unique_id=2039107404 instance=ExtResource("15_nb51f")]
+position = Vector2(49, -138)
+
+[node name="ornament_green2" parent="xmas_tree" unique_id=168299524 instance=ExtResource("15_nnt18")]
+position = Vector2(-30, -256)
+
+[node name="ornament_orange" parent="xmas_tree" unique_id=257180225 instance=ExtResource("17_ewbju")]
+position = Vector2(-93, 95)
+
+[node name="ornament_orange2" parent="xmas_tree" unique_id=1346684142 instance=ExtResource("17_ewbju")]
+position = Vector2(30, -238)
+
+[node name="ornament_pink" parent="xmas_tree" unique_id=968017222 instance=ExtResource("18_85qyi")]
+position = Vector2(48, 127)
+
+[node name="ornament_pink2" parent="xmas_tree" unique_id=1797006395 instance=ExtResource("18_85qyi")]
+position = Vector2(-44, -160)
+
+[node name="ornament_purple" parent="xmas_tree" unique_id=563920086 instance=ExtResource("19_iivbl")]
+position = Vector2(-53, 177)
+
+[node name="ornament_purple2" parent="xmas_tree" unique_id=2077663308 instance=ExtResource("19_iivbl")]
+position = Vector2(31, -78)
+
+[node name="ornament_red" parent="xmas_tree" unique_id=1915381653 instance=ExtResource("20_7nbq1")]
+position = Vector2(-128, 269)
+
+[node name="ornament_red2" parent="xmas_tree" unique_id=1561986621 instance=ExtResource("20_7nbq1")]
+position = Vector2(-7, 21)
+
+[node name="ornament_yellow" parent="xmas_tree" unique_id=612549717 instance=ExtResource("21_exi56")]
+position = Vector2(92, 228)
+
+[node name="ornament_yellow2" parent="xmas_tree" unique_id=1156925960 instance=ExtResource("21_exi56")]
+position = Vector2(61, -9)
+
+[node name="ornament-blue3" parent="xmas_tree" unique_id=1643429777 instance=ExtResource("15_nb51f")]
+position = Vector2(101, 111)

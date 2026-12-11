@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dv7xnqn67ldm3"]
+
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_k8a1k"]
+[ext_resource type="Texture2D" uid="uid://cax6s0w4tvubf" path="res://Graphics/ornament-blue.png" id="2_wyb2h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ga5kc"]
+radius = 16.40122
+
+[node name="ornament-blue" type="RigidBody2D" unique_id=1152198260]
+collision_layer = 4
+collision_mask = 5
+can_sleep = false
+freeze = true
+script = ExtResource("1_k8a1k")
+ObjHP = 10
+ObjValue = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1610822443]
+shape = SubResource("CircleShape2D_ga5kc")
+
+[node name="OrnamentBlue" type="Sprite2D" parent="." unique_id=1098869172]
+position = Vector2(0, -6)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_wyb2h")

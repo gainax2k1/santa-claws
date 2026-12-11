@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b20idfdxfhdgj"]
+
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_los6r"]
+[ext_resource type="Texture2D" uid="uid://b15ptsl6i2orw" path="res://Graphics/ornament-red.png" id="2_fu4b7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ga5kc"]
+radius = 21.023796
+
+[node name="ornament_red" type="RigidBody2D" unique_id=1915381653]
+collision_layer = 4
+collision_mask = 5
+can_sleep = false
+freeze = true
+script = ExtResource("1_los6r")
+ObjHP = 10
+ObjValue = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=188744976]
+shape = SubResource("CircleShape2D_ga5kc")
+
+[node name="OrnamentRed" type="Sprite2D" parent="." unique_id=948811916]
+position = Vector2(0, -8)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("2_fu4b7")

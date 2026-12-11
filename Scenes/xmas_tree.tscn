@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://iw5godwscwve"]
+
+[ext_resource type="Script" uid="uid://dpvry00hexs3s" path="res://Scripts/breakable_object.gd" id="1_4cxog"]
+[ext_resource type="Texture2D" uid="uid://bst0jn38i75n2" path="res://Graphics/christmas-tree.png" id="2_5f2lw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga5kc"]
+size = Vector2(48, 280)
+
+[node name="xmas_tree" type="RigidBody2D" unique_id=1990230485]
+collision_layer = 4
+collision_mask = 5
+can_sleep = false
+freeze = true
+script = ExtResource("1_4cxog")
+ObjHP = 500
+ObjValue = 200
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=897691762]
+position = Vector2(3, 130)
+shape = SubResource("RectangleShape2D_ga5kc")
+
+[node name="ChristmasTree" type="Sprite2D" parent="." unique_id=258547066]
+position = Vector2(0, -1)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2_5f2lw")
