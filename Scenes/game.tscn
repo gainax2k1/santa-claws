@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://css7o3hq86n7e"]
 
 [ext_resource type="PackedScene" uid="uid://k7gcv7rjlii0" path="res://Scenes/snow.tscn" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://dqwqgj17r2yo" path="res://Scripts/game.gd" id="1_h4fw4"]
 [ext_resource type="PackedScene" uid="uid://g2ilp76rwwme" path="res://Scenes/wall.tscn" id="2_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://brnab1abgat4a" path="res://Scenes/stocking_blue.tscn" id="3_wowpa"]
 [ext_resource type="PackedScene" uid="uid://btvhpqlv80ii8" path="res://Scenes/stocking_red.tscn" id="4_i6g32"]
 [ext_resource type="PackedScene" uid="uid://b6kkn14hpo0tf" path="res://Scenes/gift_blue.tscn" id="5_i6g32"]
 [ext_resource type="PackedScene" uid="uid://dmm1ehpmcliiy" path="res://Scenes/HeroCat.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://bo472vjktj25v" path="res://Scenes/lights_flashing.tscn" id="7_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://fvfxe61wi32" path="res://Scenes/garland.tscn" id="8_v158k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1mtmd"]
 size = Vector2(6110, 20)
@@ -15,6 +17,7 @@ size = Vector2(6110, 20)
 size = Vector2(281, 662)
 
 [node name="Game" type="Node2D" unique_id=873780077]
+script = ExtResource("1_h4fw4")
 
 [node name="Snow" parent="." unique_id=2066052173 instance=ExtResource("1_ebmjs")]
 position = Vector2(0, -2)
@@ -23,6 +26,40 @@ position = Vector2(0, -2)
 
 [node name="wallBackground" parent="." unique_id=990517285 instance=ExtResource("2_qxrlw")]
 position = Vector2(-4, 2)
+
+[node name="FloorOB" type="StaticBody2D" parent="wallBackground" unique_id=623475669]
+position = Vector2(4, -2)
+disable_mode = 1
+collision_layer = 15
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallBackground/FloorOB" unique_id=1160258807]
+position = Vector2(3045, 641)
+shape = SubResource("RectangleShape2D_1mtmd")
+
+[node name="LeftOB" type="StaticBody2D" parent="wallBackground" unique_id=1239905243]
+position = Vector2(4, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallBackground/LeftOB" unique_id=930492147]
+position = Vector2(-130.5, 321)
+shape = SubResource("RectangleShape2D_ga5kc")
+
+[node name="RightOB" type="StaticBody2D" parent="wallBackground" unique_id=1854155284]
+position = Vector2(988, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallBackground/RightOB" unique_id=387147268]
+position = Vector2(5242, 313)
+shape = SubResource("RectangleShape2D_ga5kc")
+
+[node name="CeilingOB" type="StaticBody2D" parent="wallBackground" unique_id=244967826]
+position = Vector2(4, -730)
+disable_mode = 1
+collision_layer = 15
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallBackground/CeilingOB" unique_id=547395928]
+position = Vector2(3045, 641)
+shape = SubResource("RectangleShape2D_1mtmd")
 
 [node name="StockingBlue" parent="." unique_id=1900989376 instance=ExtResource("3_wowpa")]
 position = Vector2(2071.0002, 411.00003)
@@ -40,7 +77,7 @@ position = Vector2(2324, 411)
 position = Vector2(2504, 600)
 
 [node name="HeroCat" parent="." unique_id=1710785071 instance=ExtResource("5_wowpa")]
-position = Vector2(146, 506)
+position = Vector2(146, 505)
 scale = Vector2(2, 2)
 collision_layer = 255
 collision_mask = 255
@@ -51,37 +88,43 @@ position = Vector2(3.5, -105)
 scale = Vector2(0.5, 0.5)
 zoom = Vector2(0.9, 0.9)
 
-[node name="FloorOB" type="StaticBody2D" parent="." unique_id=623475669]
-disable_mode = 1
-collision_layer = 15
-collision_mask = 15
+[node name="CheckButton" type="CheckButton" parent="HeroCat/Camera2D" unique_id=862160997]
+offset_left = 436.0
+offset_top = -345.0
+offset_right = 583.0
+offset_bottom = -301.0
+focus_mode = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "Mute Music"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorOB" unique_id=1160258807]
-position = Vector2(3045, 641)
-shape = SubResource("RectangleShape2D_1mtmd")
+[node name="Garland" parent="." unique_id=1405999766 instance=ExtResource("8_v158k")]
+position = Vector2(463, 337)
 
-[node name="LeftOB" type="StaticBody2D" parent="." unique_id=1239905243]
+[node name="Garland2" parent="." unique_id=1674036923 instance=ExtResource("8_v158k")]
+position = Vector2(566, 339)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftOB" unique_id=930492147]
-position = Vector2(-130.5, 321)
-shape = SubResource("RectangleShape2D_ga5kc")
+[node name="Garland3" parent="." unique_id=158345292 instance=ExtResource("8_v158k")]
+position = Vector2(461, 236)
 
-[node name="RightOB" type="StaticBody2D" parent="." unique_id=1854155284]
-position = Vector2(984, 0)
+[node name="Garland4" parent="." unique_id=956258153 instance=ExtResource("8_v158k")]
+position = Vector2(566, 238)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RightOB" unique_id=387147268]
-position = Vector2(5242, 313)
-shape = SubResource("RectangleShape2D_ga5kc")
+[node name="Garland5" parent="." unique_id=920469819 instance=ExtResource("8_v158k")]
+position = Vector2(463, 137)
 
-[node name="CeilingOB" type="StaticBody2D" parent="." unique_id=244967826]
-position = Vector2(0, -728)
-disable_mode = 1
-collision_layer = 15
-collision_mask = 15
+[node name="Garland6" parent="." unique_id=734149867 instance=ExtResource("8_v158k")]
+position = Vector2(567, 139)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CeilingOB" unique_id=547395928]
-position = Vector2(3045, 641)
-shape = SubResource("RectangleShape2D_1mtmd")
+[node name="lights_flashing2" parent="." unique_id=876251414 instance=ExtResource("7_1l0tm")]
+position = Vector2(462, 245)
 
-[node name="lights_flashing" parent="." unique_id=608178825 instance=ExtResource("7_1l0tm")]
-position = Vector2(96, -236)
+[node name="lights_flashing3" parent="." unique_id=1413231698 instance=ExtResource("7_1l0tm")]
+position = Vector2(563, 245)
+
+[node name="lights_flashing4" parent="." unique_id=630549038 instance=ExtResource("7_1l0tm")]
+position = Vector2(461, 343)
+
+[node name="lights_flashing5" parent="." unique_id=1144930976 instance=ExtResource("7_1l0tm")]
+position = Vector2(567, 346)
+
+[connection signal="toggled" from="HeroCat/Camera2D/CheckButton" to="." method="_on_check_button_toggled"]

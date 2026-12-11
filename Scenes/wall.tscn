@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dauia1mno74yy" path="res://Graphics/fireplace-ani-Sheet.png" id="3_0xsiy"]
 [ext_resource type="Texture2D" uid="uid://cjt7op1drvf07" path="res://Graphics/Door-inside.png" id="4_0xsiy"]
 [ext_resource type="Texture2D" uid="uid://cbc0qpxonu0nj" path="res://Graphics/sidewalk.png" id="6_g4b4r"]
+[ext_resource type="Texture2D" uid="uid://b6cml4jgwbalp" path="res://Graphics/black-box.png" id="7_jp0x0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g4b4r"]
 atlas = ExtResource("3_0xsiy")
@@ -132,3 +133,23 @@ frame_progress = 0.9995634
 position = Vector2(3054.9998, 641.5)
 scale = Vector2(23.85156, 1.96875)
 texture = ExtResource("6_g4b4r")
+
+[node name="BlackBox" type="Sprite2D" parent="." unique_id=1111020684]
+position = Vector2(-349.5, 252.99995)
+scale = Vector2(11.328125, 25.624998)
+texture = ExtResource("7_jp0x0")
+
+[node name="BlackBox2" type="Sprite2D" parent="." unique_id=1649276010]
+position = Vector2(3052, 866.5)
+scale = Vector2(95.56249, 6.3281245)
+texture = ExtResource("7_jp0x0")
+
+[node name="BlackBox3" type="Sprite2D" parent="." unique_id=1466341543]
+position = Vector2(6248.5, 251.00003)
+scale = Vector2(4.609375, 25.5625)
+texture = ExtResource("7_jp0x0")
+
+[node name="BlackBox4" type="Sprite2D" parent="." unique_id=695221322]
+position = Vector2(3054.5, -329)
+scale = Vector2(95.515625, 7.4687505)
+texture = ExtResource("7_jp0x0")

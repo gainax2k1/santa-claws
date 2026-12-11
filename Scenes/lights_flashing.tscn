@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://bo472vjktj25v"]
 
+[ext_resource type="Script" uid="uid://dbela5mvbrbdb" path="res://Scripts/lights_flashing.gd" id="1_fc0me"]
 [ext_resource type="Texture2D" uid="uid://btpr68wv3sxxc" path="res://Graphics/lights-ani-Sheet.png" id="1_p1hcg"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_741mg"]
+friction = 0.5
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e78ct"]
-size = Vector2(90, 16)
+size = Vector2(91, 17)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fc0me"]
 atlas = ExtResource("1_p1hcg")
@@ -31,20 +35,24 @@ animations = [{
 size = Vector2(94, 20)
 
 [node name="lights_flashing" type="RigidBody2D" unique_id=608178825]
+physics_material_override = SubResource("PhysicsMaterial_741mg")
 can_sleep = false
 freeze = true
-freeze_mode = 1
+script = ExtResource("1_fc0me")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1684749044]
+position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_e78ct")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=309487273]
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_ga5kc")
 autoplay = "default"
-frame_progress = 0.8128499
+frame_progress = 0.73836046
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1768027246]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1406683352]
 shape = SubResource("RectangleShape2D_ga5kc")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

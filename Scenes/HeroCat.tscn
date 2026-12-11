@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://bt7u7x0rs7xy4" path="res://Graphics/claw-swipe-Sheet.png" id="2_0wtkl"]
 [ext_resource type="Texture2D" uid="uid://n1nqo70k73o5" path="res://Graphics/santa-cat-Sheet.png" id="2_1mtmd"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e78ct"]
+size = Vector2(13.000002, 52.999996)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_hkrfj"]
 atlas = ExtResource("2_0wtkl")
 region = Rect2(0, 0, 27, 39)
@@ -93,13 +96,23 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ga5kc"]
 size = Vector2(46, 111)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e78ct"]
-size = Vector2(37, 51)
-
 [node name="HeroCat" type="CharacterBody2D" unique_id=1710785071]
 collision_layer = 15
 collision_mask = 15
 script = ExtResource("1_pyhi2")
+swipe_force = 300
+
+[node name="ClawBody" type="Area2D" parent="." unique_id=19822874]
+unique_name_in_owner = true
+position = Vector2(31.999998, -1.9073486e-06)
+scale = Vector2(1.0000001, 1.0000001)
+disable_mode = 1
+collision_layer = 15
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClawBody" unique_id=414233396]
+position = Vector2(3.8146973e-06, 1.9073486e-06)
+shape = SubResource("RectangleShape2D_e78ct")
 
 [node name="Claw" type="AnimatedSprite2D" parent="." unique_id=1275385871]
 unique_name_in_owner = true
@@ -121,12 +134,3 @@ frame_progress = 0.83651555
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=144765425]
 position = Vector2(1, 1.5)
 shape = SubResource("RectangleShape2D_ga5kc")
-
-[node name="ClawArea2D" type="Area2D" parent="." unique_id=1051299651]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ClawArea2D" unique_id=414233396]
-position = Vector2(20.5, 12.5)
-shape = SubResource("RectangleShape2D_e78ct")
-
-[connection signal="area_shape_entered" from="ClawArea2D" to="." method="_on_claw_area_2d_area_shape_entered"]
-[connection signal="body_shape_entered" from="ClawArea2D" to="." method="_on_claw_area_2d_body_shape_entered"]
